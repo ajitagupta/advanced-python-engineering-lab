@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://www.python.org/static/community/logos/python-logo-master-v3-TM.png" alt="Python logo" width="180" />
+<img src="images/python-original.svg" alt="Python logo" width="180" />
 
 # Advanced Python Engineering Lab
 
