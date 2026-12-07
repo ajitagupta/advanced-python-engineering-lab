@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./images/python-original.svg" alt="Python logo" width="100" />
+<img src="https://www.python.org/static/community/logos/python-logo-master-v3-TM.png" alt="Python logo" width="180" />
 
 # Advanced Python Engineering Lab
 
@@ -43,6 +43,8 @@ The goal is not to write more code. It's to understand it better.
 | ⬜ M03 | Concurrent Web Scraper | Async I/O, bounded concurrency and fault tolerance |
 | ⬜ M04 | Task Scheduling API | Dependency graphs, priority queues and transactions |
 | ⬜ M05 | Triathlon Reporting Engine | Data pipelines, extensible design and automated reporting |
+
+For the six-month study schedule and milestone dates, see [TIMELINE.md](./TIMELINE.md).
 
 ## 🔬 The engineering challenge
 
