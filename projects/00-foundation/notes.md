@@ -15,6 +15,12 @@
 - **Why:** One tool instead of pip, venv and pip-tools. It also gives exact, reproducible installs from `uv.lock`.
 - **Dev tools:** Ruff, mypy and pytest are in the `dev` dependency group, separate from runtime dependencies.
 
+### Quality checks: Ruff, mypy (strict) and pytest
+
+- **Ruff rules:** `E` (style errors), `F` (real mistakes such as unused imports), `I` (import order), `B` (likely bugs such as mutable default arguments) and `UP` (modern syntax for my Python version). Ruff's default set is smaller.
+- **mypy strict mode:** Every function needs type hints, including tests. Without strict mode, mypy silently skips functions that have no hints.
+- **Temporary:** `pythonpath` in the pytest settings lets tests find the code in `src/`. To be replaced in step 3, when I decide how projects are imported.
+
 ## What I learned
 
 **`pyproject.toml` vs. `uv.lock`**
@@ -26,6 +32,29 @@
 **What `requires-python` does**
 It stops the project from being installed on an unsupported Python version. It also tells uv to choose package versions that work on every allowed version.
 
+**What Ruff, mypy and pytest each do**
+
+| Tool | JS/TS equivalent | Runs the code? | Catches |
+| :--- | :--- | :--- | :--- |
+| Ruff | ESLint + Prettier | No | Suspicious or messy code (e.g. an unused import) |
+| mypy | `tsc` type checking | No | Values of the wrong type (e.g. an `int` where a `Decimal` is expected) |
+| pytest | Jest | Yes | Wrong results (e.g. 108.10 instead of 108.00) |
+
+**Type hints are ignored at runtime**
+Python accepted `add_vat(100, ...)` and the test passed, because `100 * Decimal(...)` works. Only mypy reported that `int` is not `Decimal`.
+
+**mypy and pytest complement each other**
+mypy checks that the pieces fit together. pytest checks that they do the right thing. A wrong value of the right type (`Decimal("108.00")` instead of `Decimal("108.10")`, or `net * rate` instead of `net * (1 + rate)`) passes mypy and is only caught by a test.
+
+**Why tests have `-> None`**
+In strict mode, every function needs type hints. Tests return nothing, so their return type is `None`. Without hints, mypy would not check the test at all.
+
+**Reading a pytest failure**
+`.` is a passed test and `F` a failed one. `>` marks the failing line, and the `E` lines show the actual values, taken from a plain `assert`.
+
+**Missing newline at the end of a file**
+`ruff format --check` failed although the lines looked identical. The only difference was the missing line break at the end of the file. PyCharm setting: Editor → General → "Ensure every saved file ends with a line break".
+
 ## Useful commands
 
 | Command | What it does |
@@ -35,3 +64,7 @@ It stops the project from being installed on an unsupported Python version. It a
 | `uv sync` | Make `.venv` match `uv.lock` |
 | `uv sync --locked` | Same, but fail if `uv.lock` is out of date |
 | `uv run <cmd>` | Run a command in the environment, without activating it |
+| `uv run ruff check` | Lint (`--fix` to fix what Ruff can) |
+| `uv run ruff format` | Format the code (`--check` only reports, as in CI) |
+| `uv run mypy` | Type-check |
+| `uv run pytest` | Run the tests |

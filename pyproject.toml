@@ -10,3 +10,14 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["projects"]
+
+[tool.pytest.ini_options]
+testpaths = ["projects"]
+pythonpath = ["projects/00-foundation/src"]
