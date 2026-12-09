@@ -17,6 +17,14 @@
 
 Each week balances concept study, product and system design, implementation, testing, benchmarking and reflection. The final ten days are reserved for consolidation and catch-up.
 
+## Progress
+ 
+| Milestone | Planned | Actual | Time spent | Status |
+| :--- | :--- | :--- | ---: | :--- |
+| M00: Foundation | Jan 1–10, 2027 · 5 h | Dec 9, 2026 | about 2 h | ✓ Done |
+ 
+M00 notes: about half of the time went into setting up the second laptop and fixing Git issues (untracked files, `.idea` tracking). These are recorded in [M00 notes](./projects/00-foundation/notes.md).
+
 ## Weekly learning routine
 
 | Day | Focus |

@@ -42,6 +42,20 @@ Run the same checks in a fresh environment and the existing environment. Verify 
 
 Record the environment, workload, baseline, measurement method, repeated results and limitations. A negative result is valid if the comparison is fair.
 
+## Run
+
+From the repository root:
+
+```powershell
+uv sync
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+uv run pytest
+```
+
+CI runs the same checks on every push: [.github/workflows/ci.yml](../../.github/workflows/ci.yml).
+
 ## Definition of done
 
 - [ ] Intended user outcome is demonstrated with sample input and output.

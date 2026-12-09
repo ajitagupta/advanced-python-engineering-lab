@@ -28,6 +28,12 @@
 - **mypy strict mode:** Every function needs type hints, including tests. Without strict mode, mypy silently skips functions that have no hints.
 - **Temporary:** `pythonpath` in the pytest settings lets tests find the code in `src/`. To be replaced in step 3, when I decide how projects are imported.
 
+### CI: GitHub Actions
+
+- **Choice:** One workflow that runs `uv sync --locked` and the four checks on every push, on a fresh Linux machine.
+- **Why:** Checks that the repo works from a clean start, not only on my laptops.
+- **Check:** A test branch with an unused import failed at the Lint step, as expected.
+
 ## What I learned
 
 **`pyproject.toml` vs. `uv.lock`**
@@ -61,6 +67,20 @@ In strict mode, every function needs type hints. Tests return nothing, so their 
 
 **Missing newline at the end of a file**
 `ruff format --check` failed although the lines looked identical. The only difference was the missing line break at the end of the file. PyCharm setting: Editor → General → "Ensure every saved file ends with a line break".
+
+**Engineering experiment: fresh environment vs. existing environment**
+- Work laptop (existing): all checks passed.
+- Personal laptop (fresh clone): uv was not installed, and uv first used the system Python 3.14.3 instead of the managed 3.14.10. Fixed with `python-preference = "only-managed"`.
+- Fresh checks found three files I had not committed (`pyproject.toml`, `__init__.py`, `py.typed`). It worked on my laptop, but would have failed for anyone else.
+- CI (fresh Linux machine): all checks passed after the fixes.
+
+**Exit codes**
+Every command returns a number when it finishes: 0 means success, anything else means failure. CI stops and turns red at the first step that does not return 0.
+
+**Git lessons**
+- `.gitignore` only affects untracked files. Files already committed must be removed with `git rm --cached`.
+- Untracked files stay on disk when switching branches, and are not part of any commit until added.
+- PyCharm stores its git connection in `.idea/vcs.xml`. Re-add it under Settings → Version Control → Directory Mappings.
 
 ## Useful commands
 
