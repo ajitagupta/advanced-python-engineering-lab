@@ -2,6 +2,13 @@
 
 ## Decisions
 
+### Project structure: uv workspace
+
+- **Choice:** Each project is a small package (e.g. `foundation`) and a member of one uv workspace. One `.venv` and one `uv.lock` for the whole lab.
+- **Why:** Imports work the same in pytest, mypy, PyCharm and scripts. Each project can list its own libraries.
+- **Alternative:** Add each project's `src` folder to pytest's `pythonpath`. Simpler, but only pytest knows the path, and modules with the same name in two projects would clash.
+- **Consequences:** One extra `pyproject.toml` per project. Package names can't start with a digit, so the folder `00-foundation` holds the package `foundation`.
+
 ### Python version: 3.14 (managed by uv)
 
 - **Choice:** Python 3.14, installed and managed by uv, pinned in `.python-version`.

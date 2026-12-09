@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 import pytest
-from vat import add_vat
+from foundation.vat import add_vat
 
 
 def test_adds_swiss_standard_rate() -> None:
@@ -15,4 +15,3 @@ def test_rounds_to_cents() -> None:
 def test_rejects_negative_amount() -> None:
     with pytest.raises(ValueError):
         add_vat(Decimal("-1.00"), Decimal("0.081"))
-

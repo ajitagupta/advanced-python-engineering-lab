@@ -2,7 +2,9 @@
 name = "advanced-python-engineering-lab"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "foundation",
+]
 
 [dependency-groups]
 dev = [
@@ -20,4 +22,15 @@ files = ["projects"]
 
 [tool.pytest.ini_options]
 testpaths = ["projects"]
-pythonpath = ["projects/00-foundation/src"]
+addopts = ["--import-mode=importlib"]
+
+[tool.uv.workspace]
+members = [
+    "projects/00-foundation",
+]
+
+[tool.uv.sources]
+foundation = { workspace = true }
+
+[tool.uv]
+python-preference = "only-managed"
