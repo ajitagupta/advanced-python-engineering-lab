@@ -1,20 +1,5 @@
 # Project template
 
-## Layout
-
-```
-projects/NN-name/
-├── pyproject.toml      # project metadata and its own dependencies
-├── README.md           # brief, roadmap, run commands
-├── notes.md            # decisions and learnings
-├── src/<package>/      # code, imported as `<package>`
-├── tests/              # pytest tests
-├── examples/           # sample input and output (when needed)
-└── benchmarks/         # experiment scripts and results (when needed)
-```
-
-Git does not track empty folders, so create `examples/` and `benchmarks/` when they get their first file.
-
 ## Start a new project
 
 ```powershell
@@ -25,12 +10,61 @@ uv add --package <package> <library>   # e.g. pypdf, only for this project
 
 Run all checks from the repo root: `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`.
 
-## Decision record
+## README structure
 
-### <Decision title>
+````markdown
+# MNN: Project name
 
-- **Context:** What problem or question led to this decision?
-- **Choice:** What did I decide?
-- **Why:** The main reasons.
-- **Alternative:** What else I considered, and why not.
-- **Consequences:** What becomes easier or harder.
+`topic` · `topic` · `topic`
+
+[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+
+## Problem
+
+**Problem:** What is hard or slow today?
+**User:** Who has this problem?
+**Outcome:** What can they do with this tool?
+
+## Scope
+
+**Core features**
+
+- ...
+
+**Out of scope**
+
+- ...
+
+## Design
+
+Components and how data flows between them, e.g. `reader → validator → aggregator → report`.
+
+## Decisions
+
+| Decision | Alternative | Why |
+| :--- | :--- | :--- |
+| ... | ... | ... |
+
+## Experiment
+
+**Question:** What am I measuring, and why?
+**Method:** Data, sizes, repetitions, environment.
+**Results:** Table or chart.
+**Conclusion:** What the results mean for the design.
+
+## Run
+
+```powershell
+uv run ...
+```
+
+## Learning roadmap
+
+- [ ] Steps while the project is in progress.
+
+## Definition of done
+
+- [ ] ...
+````
+
+Fill in Problem, Scope and Design before writing code. Fill in Decisions, Experiment and Run as the project progresses.
