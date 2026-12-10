@@ -62,6 +62,7 @@ The calculations work on `Transaction` objects only. They do not read files or p
 | Unmatched transactions go to `Uncategorised` | Report as invalid | Totals stay complete, and missing rules are easy to spot |
 | Keep the bank's signs (spending negative) | Show spending as positive | No conversion step, and the report matches the CSV |
 | One currency per report; other currencies are invalid rows | Convert currencies | Conversion needs exchange rates and dates, which is a separate problem |
+| Amounts with more than two decimal places are invalid rows; others are normalised to two places (`-89.0` → `-89.00`) | Round them to two places | Rounding would silently change an amount, and invalid rows must never change the totals |
 
 ## Experiment
 
@@ -82,7 +83,7 @@ uv run expense-report transactions.csv
 
 ### 1. Discover and model
 
-- [ ] Define the CSV fields and the report. Study identity, equality, aliasing, mutable defaults, dataclasses, enums and `Decimal`.
+- [x] Define the CSV fields and the report. Study identity, equality, aliasing, mutable defaults, dataclasses, enums and `Decimal`.
 
 ### 2. Build the baseline
 

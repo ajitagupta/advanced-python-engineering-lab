@@ -1,0 +1,14 @@
+[project]
+name = "expense-analytics"
+version = "0.1.0"
+description = "Monthly and category totals from a transaction CSV"
+readme = "README.md"
+authors = [
+    { name = "Ajita Gupta", email = "a.gupta@cross-ing.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
