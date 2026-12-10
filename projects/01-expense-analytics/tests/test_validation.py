@@ -58,6 +58,7 @@ def test_other_currency_is_invalid() -> None:
     result = parse_row(make_row(currency="EUR"), 7, "CHF")
     assert result == InvalidRow(7, 'currency "EUR" is not the report currency')
 
+
 def test_spaces_around_amount_are_removed() -> None:
     result = parse_row(make_row(amount=" -12.30 "), 8, "CHF")
     assert isinstance(result, Transaction)
