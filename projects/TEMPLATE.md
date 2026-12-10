@@ -37,7 +37,23 @@ Run all checks from the repo root: `uv run ruff check`, `uv run ruff format --ch
 
 ## Design
 
-Components and how data flows between them, e.g. `reader → validator → aggregator → report`.
+Components and how data flows between them. Keep the same colours in every project:
+
+```mermaid
+flowchart LR
+    in[(Input file)]:::data --> reader[Reader]:::input
+    reader --> val[Validator]:::check
+    val --> logic[Core logic]:::core
+    logic --> out[Report]:::output
+
+    classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef core fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef output fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+```
+
+<sub>Grey: files and external systems · Blue: input · Amber: validation · Green: core logic · Purple: output</sub>
 
 ## Decisions
 

@@ -3,6 +3,7 @@ name = "advanced-python-engineering-lab"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "expense-analytics",
     "foundation",
 ]
 
@@ -27,10 +28,12 @@ addopts = ["--import-mode=importlib"]
 [tool.uv.workspace]
 members = [
     "projects/00-foundation",
+    "projects/01-expense-analytics",
 ]
 
 [tool.uv.sources]
 foundation = { workspace = true }
+expense-analytics = { workspace = true }
 
 [tool.uv]
 python-preference = "only-managed"

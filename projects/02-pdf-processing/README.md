@@ -14,7 +14,24 @@
 
 ## System design
 
-Directory traversal → parser adapter → page/document iterator → JSONL writer. Isolate per-file failures; close resources with context managers.
+```mermaid
+flowchart LR
+    folder[(PDF folder)]:::data --> finder[File finder]:::input
+    finder --> parser[Parser adapter<br/>pypdf]:::input
+    parser --> iter[Page record<br/>generator]:::core
+    iter --> writer[JSONL writer]:::output
+    writer --> out[(output.jsonl)]:::data
+    parser -. failed files .-> errors[Error summary]:::output
+    classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef core fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef output fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+```
+
+<sub>Grey: files and external systems · Blue: input · Amber: validation · Green: core logic · Purple: output</sub>
+
+Isolate per-file failures; close resources with context managers.
 
 Before implementation, sketch the component boundaries, input/output contracts and expected failure behavior. Record at least one alternative and why the selected design is appropriate.
 

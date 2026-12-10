@@ -14,7 +14,24 @@
 
 ## System design
 
-API → application service → graph/priority engine → SQLite repository. Keep scheduling logic pure; enforce atomic claims in persistence.
+```mermaid
+flowchart LR
+    client[(API client)]:::data <--> api[FastAPI routes]:::input
+    api --> val[Pydantic validation]:::check
+    val --> service[Application service]:::core
+    service --> engine[Graph and priority engine]:::core
+    service --> repo[SQLite repository]:::output
+    repo <--> db[(SQLite)]:::data
+    classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef core fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef output fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+```
+
+<sub>Grey: files and external systems · Blue: input · Amber: validation · Green: core logic · Purple: output</sub>
+
+Keep scheduling logic pure; enforce atomic claims in persistence.
 
 Before implementation, sketch the component boundaries, input/output contracts and expected failure behavior. Record at least one alternative and why the selected design is appropriate.
 

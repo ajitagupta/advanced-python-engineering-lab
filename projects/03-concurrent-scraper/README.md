@@ -14,7 +14,28 @@
 
 ## System design
 
-URL source → bounded fetch workers → parser → normalization and deduplication → result writer. Separate transport, retry policy and parser.
+```mermaid
+flowchart LR
+    urls[(Approved URLs)]:::data --> source[URL source]:::input
+    subgraph engine [Concurrency engine]
+        workers[Bounded fetch workers]:::core <--> retry[Retry and<br/>rate limit policy]:::core
+    end
+    source --> workers
+    server[(Local test server)]:::data <-. HTTP .-> workers
+    workers --> parser[HTML parser]:::check
+    parser --> norm[Normalise and<br/>deduplicate]:::check
+    norm --> writer[Result writer]:::output
+    classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef core fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef output fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+    style engine fill:#FFFFFF,stroke:#9CA3AF,stroke-dasharray:4 4,color:#374151
+```
+
+<sub>Grey: files and external systems · Blue: input · Amber: validation · Green: core logic · Purple: output</sub>
+
+Separate transport, retry policy and parser.
 
 Before implementation, sketch the component boundaries, input/output contracts and expected failure behavior. Record at least one alternative and why the selected design is appropriate.
 
