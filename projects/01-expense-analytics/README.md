@@ -87,7 +87,7 @@ uv run expense-report transactions.csv
 
 ### 2. Build the baseline
 
-- [ ] Read the CSV, validate records and calculate category and month totals with simple loops.
+- [x] Read the CSV, validate records and calculate category and month totals with simple loops.
 
 ### 3. Improve data structures
 

@@ -24,4 +24,5 @@ class Transaction:
 @dataclass(frozen=True)
 class InvalidRow:
     line_number: int
+    transaction_id: str
     reason: str

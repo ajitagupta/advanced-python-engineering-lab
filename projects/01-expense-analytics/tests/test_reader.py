@@ -24,7 +24,9 @@ def test_rows_are_split_into_valid_and_invalid(tmp_path: Path) -> None:
     )
     result = read_transactions(path, "CHF")
     assert [t.transaction_id for t in result.transactions] == ["T001", "T003"]
-    assert result.invalid_rows == [InvalidRow(3, 'amount "abc" is not a number')]
+    assert result.invalid_rows == [
+        InvalidRow(3, "T002", 'amount "abc" is not a number')
+    ]
 
 
 def test_header_only_gives_empty_result(tmp_path: Path) -> None:
@@ -42,7 +44,9 @@ def test_missing_column_stops_reading(tmp_path: Path) -> None:
 def test_short_row_is_invalid_not_a_crash(tmp_path: Path) -> None:
     path = write_csv(tmp_path, HEADER + "T001,2027-01-03,-45.60\n")
     result = read_transactions(path, "CHF")
-    assert result.invalid_rows == [InvalidRow(2, "missing currency, description")]
+    assert result.invalid_rows == [
+        InvalidRow(2, "T001", "missing currency, description")
+    ]
 
 
 def test_excel_bom_is_ignored(tmp_path: Path) -> None:
