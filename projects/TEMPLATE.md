@@ -13,6 +13,10 @@ Run all checks from the repo root: `uv run ruff check`, `uv run ruff format --ch
 ## README structure
 
 ````markdown
+<p align="center">
+  <img src="logo.svg" width="120" alt="MNN logo">
+</p>
+
 # MNN: Project name
 
 `topic` · `topic` · `topic`

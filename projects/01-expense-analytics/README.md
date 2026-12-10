@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.svg" width="120" alt="M01 logo">
+</p>
+
 # M01: Expense Analytics Engine
 
 `dataclasses` · `enum` · `Decimal` · `sets and dicts` · `CLI`
