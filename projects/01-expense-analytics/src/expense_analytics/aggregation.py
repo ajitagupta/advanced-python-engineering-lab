@@ -4,24 +4,22 @@ from datetime import date
 from decimal import Decimal
 
 from expense_analytics.models import Category, Transaction
+from expense_analytics.rules import Rules
 
 ZERO = Decimal("0.00")
 
 
-def categorise(transaction: Transaction) -> Category:
+def categorise(transaction: Transaction, rules: Rules) -> Category:
     """Pick a category from keywords in the description.
 
-    Positive amounts are refunds.
+    Positive amounts are refunds. The first matching keyword wins.
     """
     if transaction.amount > 0:
         return Category.REFUNDS
     text = transaction.description.lower()
-    if "migros" in text or "coop" in text:
-        return Category.GROCERIES
-    if "sbb" in text:
-        return Category.TRANSPORT
-    if "zalando" in text:
-        return Category.SHOPPING
+    for keyword, category in rules.items():
+        if keyword in text:
+            return category
     return Category.UNCATEGORISED
 
 
@@ -49,13 +47,34 @@ def totals_by_month(transactions: list[Transaction]) -> dict[str, Decimal]:
     return totals
 
 
-def totals_by_category(transactions: list[Transaction]) -> dict[Category, Decimal]:
+def totals_by_category(
+    transactions: list[Transaction], rules: Rules
+) -> dict[Category, Decimal]:
     """Total per category, in enum order. Every category appears, even with 0.00."""
     totals: dict[Category, Decimal] = {}
     for category in Category:
         total = ZERO
         for transaction in transactions:
-            if categorise(transaction) is category:
+            if categorise(transaction, rules) is category:
                 total += transaction.amount
         totals[category] = total
+    return totals
+
+
+def totals_by_month_single_pass(transactions: list[Transaction]) -> dict[str, Decimal]:
+    """Same result as totals_by_month, in one pass with a dictionary."""
+    totals: dict[str, Decimal] = {}
+    for transaction in transactions:
+        month = month_of(transaction.booked_on)
+        totals[month] = totals.get(month, ZERO) + transaction.amount
+    return dict(sorted(totals.items()))
+
+
+def totals_by_category_single_pass(
+    transactions: list[Transaction], rules: Rules
+) -> dict[Category, Decimal]:
+    """Same result as totals_by_category, in one pass with a dictionary."""
+    totals = {category: ZERO for category in Category}
+    for transaction in transactions:
+        totals[categorise(transaction, rules)] += transaction.amount
     return totals
