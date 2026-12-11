@@ -14,7 +14,7 @@
 ![mypy](https://img.shields.io/badge/mypy-2A6DB2?style=for-the-badge)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-![Status](https://img.shields.io/badge/Status-Planned_for_2027-D4A017?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Winter_2026-1E88E5?style=flat-square)
 
 </div>
 
@@ -44,7 +44,14 @@ The goal is not to write more code. It's to understand it better.
 | ⬜ M04 | Task Scheduling API | Dependency graphs, priority queues and transactions |
 | ⬜ M05 | Triathlon Reporting Engine | Data pipelines, extensible design and automated reporting |
 
-For the six-month study schedule and milestone dates, see [TIMELINE.md](./TIMELINE.md).
+## 📈 Progress
+
+| Milestone | Planned time | Done | Time spent |
+| :--- | ---: | :--- | ---: |
+| M00: Foundation | 5 h | Dec 9, 2026 | about 2 h |
+| M01: Expense Analytics | 14 h | Dec 10–11, 2026 | about 3.5 h |
+
+M00 notes: about half of the time went into setting up the second laptop and fixing Git issues (untracked files, `.idea` tracking). These are recorded in [M00 notes](./projects/00-foundation/notes.md).
 
 ## 🔬 The engineering challenge
 

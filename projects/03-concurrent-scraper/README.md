@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo.svg" width="120" alt="M03 logo">
+  <img src="../../images/m03-concurrent-scraper.svg" width="120" alt="M03 logo">
 </p>
 
 # M03: Concurrent Web Scraper
 
-[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+[← Lab overview](../../README.md)
 
 ## Product brief
 

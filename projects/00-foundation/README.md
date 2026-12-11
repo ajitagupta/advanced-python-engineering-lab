@@ -1,6 +1,6 @@
 # M00: Engineering Foundation
 
-[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+[← Lab overview](../../README.md)
 
 ## Product brief
 

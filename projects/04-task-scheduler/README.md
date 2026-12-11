@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo.svg" width="120" alt="M04 logo">
+  <img src="../../images/m04-task-scheduler.svg" width="120" alt="M04 logo">
 </p>
 
 # M04: Task Scheduling API
 
-[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+[← Lab overview](../../README.md)
 
 ## Product brief
 

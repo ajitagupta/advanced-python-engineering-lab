@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo.svg" width="120" alt="M02 logo">
+  <img src="../../images/m02-pdf-processing.svg" width="120" alt="M02 logo">
 </p>
 
 # M02: PDF Processing Engine
 
-[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+[← Lab overview](../../README.md)
 
 ## Product brief
 

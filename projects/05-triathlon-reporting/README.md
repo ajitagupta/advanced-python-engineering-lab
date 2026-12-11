@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo.svg" width="120" alt="M05 logo">
+  <img src="../../images/m05-triathlon-reporting.svg" width="120" alt="M05 logo">
 </p>
 
 # M05: Triathlon Reporting Engine
 
-[← Lab overview](../../README.md) · [Study timeline](../../TIMELINE.md)
+[← Lab overview](../../README.md)
 
 ## Product brief
 
