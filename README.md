@@ -49,19 +49,14 @@ The goal is not to write more code. It's to understand it better.
 | Milestone | Planned time | Done | Time spent |
 | :--- | ---: | :--- | ---: |
 | M00: Foundation | 5 h | Dec 9, 2026 | about 2 h |
-| M01: Expense Analytics | 14 h | Dec 10–11, 2026 | about 3.5 h |
+| M01: Expense Analytics | 14 h | Dec 10-11, 2026 | about 3.5 h |
 
-M00 notes: about half of the time went into setting up the second laptop and fixing Git issues (untracked files, `.idea` tracking). These are recorded in [M00 notes](./projects/00-foundation/notes.md).
+## 🔬 Engineering lessons
 
-## 🔬 The engineering challenge
+What each finished project taught me that carries over to other work. A line is added when a project is done.
 
-Each project includes a measurable experiment:
-
-- **Expense analytics:** linear scans vs. indexed aggregation.
-- **PDF processing:** eager vs. incremental memory usage.
-- **Web scraping:** sequential vs. threaded vs. asynchronous execution.
-- **Task scheduling:** repeated sorting vs. heap-based selection.
-- **Triathlon reporting:** batch vs. incremental aggregation.
+- **M00 Foundation:** reproducible environments. Python and all dependencies are pinned with `uv` and a lock file, and Ruff, mypy (strict) and pytest run locally and in CI, so a fresh clone behaves the same on every machine.
+- **M01 Expense analytics:** data integrity at the boundary. Untrusted CSV input is parsed into immutable, typed objects (frozen dataclasses, `Enum`, `Decimal`), rejected rows are reported instead of dropped, and the core logic has no file access. *Experiment:* one scan per group, O(n × g), vs. a single pass with a dictionary, O(n): about 100× faster with 120 groups.
 
 ## 📐 How I learn
 
