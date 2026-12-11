@@ -60,14 +60,15 @@ The calculations work on `Transaction` objects only. They do not read files or p
 
 | Decision | Alternative | Why |
 | :--- | :--- | :--- |
-| Amounts as `Decimal` | `float` | `float` cannot represent most cents exactly, and errors add up over many rows |
-| Same ID and same data: count once and report. Same ID with different data: conflict, both rows left out and reported | Keep the first row | It is unknown which amount is right, and a wrong amount must not enter the totals silently |
-| Refunds (positive amounts) on a separate line | Subtract from their category | Spending per category stays visible, and refunds can be checked on their own |
-| Unmatched transactions go to `Uncategorised` | Report as invalid | Totals stay complete, and missing rules are easy to spot |
-| Keep the bank's signs (spending negative) | Show spending as positive | No conversion step, and the report matches the CSV |
-| One currency per report; other currencies are invalid rows | Convert currencies | Conversion needs exchange rates and dates, which is a separate problem |
-| Category rules in a CSV file (`keyword,category`); the first matching keyword wins | Keywords in the code | Rules can change without code changes, and an unknown category fails when the file is loaded |
-| Amounts with more than two decimal places are invalid rows; others are normalised to two places (`-89.0` → `-89.00`) | Round them to two places | Rounding would silently change an amount, and invalid rows must never change the totals |
+| Amounts are `Decimal` | `float` | `float` can't store most cent values exactly |
+| More than two decimals is invalid (`-89.0` becomes `-89.00`; `-89.005` is rejected) | Round to two decimals | Rounding would change the amount |
+| One currency per report; other currencies are invalid | Convert currencies | Needs exchange rates, which is a separate problem |
+| Identical rows are counted once | Count every row | Overlapping exports don't double-count |
+| Same ID with different data: both rows left out and reported | Keep the first row | It's unknown which row is right |
+| Spending stays negative, as in the CSV | Show spending as positive | The report matches the file |
+| Positive amounts go to Refunds | Subtract from their category | Spending per category stays visible |
+| No matching rule: `Uncategorised` | Reject the row | Totals stay complete, and missing rules are easy to spot |
+| Rules come from `rules.csv`; the first match wins | Keywords in the code | Rules change without code changes, and a typo fails when loading |
 
 ## Experiment
 
