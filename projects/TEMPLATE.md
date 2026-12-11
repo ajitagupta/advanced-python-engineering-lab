@@ -72,6 +72,11 @@ flowchart LR
 **Results:** Table or chart.
 **Conclusion:** What the results mean for the design.
 
+## Real-world relevance
+
+- **<Area>:** where a pattern from this project applies in practice.
+- **Not covered:** what a real-world version would still need.
+
 ## Run
 
 ```powershell

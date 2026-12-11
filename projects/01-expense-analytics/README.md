@@ -100,6 +100,14 @@ The calculations work on `Transaction` objects only. They do not read files or p
 - With 1 month, both are similar. With 120 months, the single pass is about 100× faster.
 - The tool uses the single pass.
 
+## Real-world relevance
+
+- **Data imports:** many projects start by importing exports from other systems. Rejected rows are reported with line number and ID, so problems can be traced back to the source.
+- **Money:** amounts use `Decimal` and are never rounded silently, as accounting and invoicing data requires.
+- **Repeated imports:** identical rows are counted once and conflicting rows are flagged, so overlapping exports do not change the totals.
+- **Performance:** loops that read all rows once per group are a common cause of slow code. The experiment shows when this starts to matter.
+- **Not covered:** semicolon-separated or Latin-1 files, several currencies, databases.
+
 ## Run
 
 From the repository root:
