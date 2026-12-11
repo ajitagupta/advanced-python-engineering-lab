@@ -61,27 +61,58 @@ The calculations work on `Transaction` objects only. They do not read files or p
 | Decision | Alternative | Why |
 | :--- | :--- | :--- |
 | Amounts as `Decimal` | `float` | `float` cannot represent most cents exactly, and errors add up over many rows |
-| Same ID and same data: count once and report. Same ID with different data: invalid | Always keep the first | An overlapping export is harmless, but conflicting data needs a person to look at it |
+| Same ID and same data: count once and report. Same ID with different data: conflict, both rows left out and reported | Keep the first row | It is unknown which amount is right, and a wrong amount must not enter the totals silently |
 | Refunds (positive amounts) on a separate line | Subtract from their category | Spending per category stays visible, and refunds can be checked on their own |
 | Unmatched transactions go to `Uncategorised` | Report as invalid | Totals stay complete, and missing rules are easy to spot |
 | Keep the bank's signs (spending negative) | Show spending as positive | No conversion step, and the report matches the CSV |
 | One currency per report; other currencies are invalid rows | Convert currencies | Conversion needs exchange rates and dates, which is a separate problem |
+| Category rules in a CSV file (`keyword,category`); the first matching keyword wins | Keywords in the code | Rules can change without code changes, and an unknown category fails when the file is loaded |
 | Amounts with more than two decimal places are invalid rows; others are normalised to two places (`-89.0` → `-89.00`) | Round them to two places | Rounding would silently change an amount, and invalid rows must never change the totals |
 
 ## Experiment
 
-**Question:** How much faster is a single pass with a dictionary than scanning all rows once per category, and how does that change with the number of categories?
-**Method:** Generated datasets with a fixed seed, 1,000, 10,000 and 100,000 rows. Vary the number of categories separately. Check that both versions give identical totals. Repeat each run and record time and memory.
-**Results:** To do.
-**Conclusion:** To do.
+**Question:** How much faster is one pass with a dictionary than scanning all rows once per group, and how does that change with the number of groups?
+
+**The two versions:** both give the same month totals. They differ in how the dictionary is used while going through the rows.
+
+- **Scan** (`totals_by_month`): for each month, read all rows again and add up the ones from that month. The dictionary is only filled at the end, one month at a time.
+- **Single pass** (`totals_by_month_single_pass`): the dictionary holds a running total per month from the start. Each row goes straight to its month's entry, so every row is read once.
+
+**Method:** Generated transactions with a fixed seed: 1,000, 10,000 and 100,000 rows, spread over 1, 12 and 120 months. Months are used as groups because the categories are a fixed set of five. Both versions must give identical totals. Median of 3 runs, measured with Python 3.14 on Linux. Script: [`benchmarks/run_benchmark.py`](./benchmarks/run_benchmark.py).
+
+**Results:**
+
+| Rows | Months | Scan (ms) | Single pass (ms) | Speed-up |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 1 | 1.1 | 0.7 | 1.6x |
+| 1,000 | 12 | 6.9 | 0.7 | 10.3x |
+| 1,000 | 120 | 60.5 | 0.7 | 88.6x |
+| 10,000 | 1 | 11.7 | 7.1 | 1.7x |
+| 10,000 | 12 | 54.2 | 4.5 | 11.9x |
+| 10,000 | 120 | 554.2 | 5.8 | 96.0x |
+| 100,000 | 1 | 102.6 | 52.2 | 2.0x |
+| 100,000 | 12 | 451.1 | 43.9 | 10.3x |
+| 100,000 | 120 | 4,351.8 | 45.0 | 96.8x |
+
+**Conclusion:**
+
+- Scan time grows with rows × months. Single-pass time grows only with rows.
+- With 1 month, both are similar. With 120 months, the single pass is about 100× faster.
+- The tool uses the single pass.
 
 ## Run
 
+From the repository root:
+
 ```powershell
-uv run expense-report transactions.csv
+uv run expense-report projects/01-expense-analytics/examples/transactions.csv --rules projects/01-expense-analytics/examples/rules.csv
 ```
 
-(Planned command.)
+Run the experiment:
+
+```powershell
+uv run python projects/01-expense-analytics/benchmarks/run_benchmark.py
+```
 
 ## Learning roadmap
 
@@ -95,11 +126,11 @@ uv run expense-report transactions.csv
 
 ### 3. Improve data structures
 
-- [ ] Use sets for duplicate IDs and dictionaries for rules and totals. Separate parser, category rules and report. Add a typed CLI.
+- [x] Use sets for duplicate IDs and dictionaries for rules and totals. Separate parser, category rules and report. Add a typed CLI.
 
 ### 4. Verify and profile
 
-- [ ] Test invalid rows, empty input, duplicates, refunds and other currencies. Check that totals reconcile on generated data. Run the experiment.
+- [x] Test invalid rows, empty input, duplicates, refunds and other currencies. Check that totals reconcile on generated data. Run the experiment.
 
 ### 5. Reflect
 
