@@ -22,6 +22,7 @@ Each week balances concept study, product and system design, implementation, tes
 | Milestone | Planned | Actual | Time spent | Status |
 | :--- | :--- | :--- | ---: | :--- |
 | M00: Foundation | Jan 1–10, 2027 · 5 h | Dec 9, 2026 | about 2 h | ✓ Done |
+| M01: Expense Analytics | Jan 11–Feb 7, 2027 · 14 h | Dec 10–11, 2026 | about 3.5 h | ✓ Done |
  
 M00 notes: about half of the time went into setting up the second laptop and fixing Git issues (untracked files, `.idea` tracking). These are recorded in [M00 notes](./projects/00-foundation/notes.md).
 

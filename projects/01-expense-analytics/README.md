@@ -108,6 +108,30 @@ From the repository root:
 uv run expense-report projects/01-expense-analytics/examples/transactions.csv --rules projects/01-expense-analytics/examples/rules.csv
 ```
 
+Output for the [example transactions](./examples/transactions.csv) and [rules](./examples/rules.csv):
+
+```text
+Expense report (CHF)
+
+By month
+  2027-01            -229.60
+  2027-02             -32.40
+
+By category
+  Groceries           -78.00
+  Transport           -89.00
+  Shopping           -120.00
+  Uncategorised         0.00
+  Refunds              25.00
+
+  Total              -262.00
+
+Skipped duplicates: T002
+Conflicting IDs (left out): none
+Invalid rows: 1
+  line 7 (T005): amount "abc" is not a number
+```
+
 Run the experiment:
 
 ```powershell
@@ -134,13 +158,13 @@ uv run python projects/01-expense-analytics/benchmarks/run_benchmark.py
 
 ### 5. Reflect
 
-- [ ] Add sample input and output, and fill in the experiment results.
+- [x] Add sample input and output, and fill in the experiment results.
 
 ## Definition of done
 
-- [ ] Sample input and output show the intended result.
-- [ ] All amounts use `Decimal`; month totals and category totals add up to the same overall total.
-- [ ] Duplicates are handled as decided; invalid rows are reported and never change the totals silently.
-- [ ] Ruff, mypy and pytest checks pass.
-- [ ] The experiment script and results are reproducible.
-- [ ] Key code paths can be explained without notes.
+- [x] Sample input and output show the intended result.
+- [x] All amounts use `Decimal`; month totals and category totals add up to the same overall total.
+- [x] Duplicates are handled as decided; invalid rows are reported and never change the totals silently.
+- [x] Ruff, mypy and pytest checks pass.
+- [x] The experiment script and results are reproducible.
+- [x] Key code paths can be explained without notes.
