@@ -4,19 +4,32 @@
 
 # M02: PDF Processing Engine
 
+`generators` · `context managers` · `JSON Lines` · `tracemalloc`
+
 [← Lab overview](../../README.md)
 
-## Product brief
+## Problem
 
-**Problem:** Extract text and metadata from batches of digital PDFs without manual copying or loading unnecessary results into memory.
+**Problem:** Getting the text out of many PDFs means opening each file by hand. A simple script that collects all text in memory before writing it gets slow and heavy on large folders.
+**User:** Someone who needs the text of a folder of PDFs for search, reporting or further processing.
+**Outcome:** A command that writes the text of every page to one JSON Lines file, with low and steady memory use, and reports every file it could not read.
 
-**Target user:** An engineer or analyst processing a directory of documents for downstream search or reporting.
+## Scope
 
-**Outcome:** A CLI that streams extracted document/page records to JSON Lines and produces an error summary.
+**Core features**
 
-**Scope:** Digitally generated PDFs, text and basic metadata. No OCR, arbitrary table reconstruction or password recovery.
+- Find all PDFs in a folder and its subfolders, in a fixed order.
+- Extract the text of every page, one record per page.
+- Write each record to the output file as soon as it is extracted.
+- Report files that cannot be read, without stopping the others.
 
-## System design
+**Out of scope**
+
+- Text recognition (OCR) for scanned pages.
+- Tables, layout or images.
+- Recovering passwords.
+
+## Design
 
 ```mermaid
 flowchart LR
@@ -35,54 +48,66 @@ flowchart LR
 
 <sub>Grey: files and external systems · Blue: input · Amber: validation · Green: core logic · Purple: output</sub>
 
-Isolate per-file failures; close resources with context managers.
+Files are opened one at a time and closed with context managers. Pages are produced one at a time by a generator, so no step collects all records in a list.
 
-Before implementation, sketch the component boundaries, input/output contracts and expected failure behavior. Record at least one alternative and why the selected design is appropriate.
+## Decisions
+
+| Decision | Alternative | Why |
+| :--- | :--- | :--- |
+| One record per page | One record per file | Records stay small, and a search result can point to a page |
+| Pages without text are kept, with empty text | Skip them | Page numbers stay complete, and scanned pages are easy to find |
+| Encrypted PDFs: try an empty password, else report the file | Always report as failed | Many encrypted PDFs open without a real password |
+| Include subfolders, sorted by path | Top folder only | Real folders are nested, and sorting gives the same output on every run |
+| JSON Lines output | One JSON array | Each line can be written and read on its own |
+| A file that fails is reported and skipped | Stop at the first error | One bad file must not block the rest |
+
+## Experiment
+
+**Question:** How much memory does collecting all pages before writing use, compared with writing each page as soon as it is extracted? How does that change as the number of PDFs grows?
+**Method:** Batches of generated PDFs of increasing size, the same input for both versions. Check that both write identical output. Measure peak memory with `tracemalloc` and the elapsed time. `tracemalloc` counts Python allocations only, not the memory of the whole process.
+**Results:** To do.
+**Conclusion:** To do.
+
+## Real-world relevance
+
+To do.
+
+## Run
+
+```powershell
+uv run pdf-extract <folder> --output pages.jsonl
+```
+
+(Planned command.)
 
 ## Learning roadmap
 
-### 1. Discover and explore
+### 1. Discover and model
 
-- [ ] Define output fields (file name, page number, text, metadata). Study iterators, generator exhaustion, lazy evaluation, context managers and resource lifetime.
+- [x] Define the output record and the error report. Study iterators, generators, lazy evaluation and context managers.
 
-### 2. Build an eager baseline
+### 2. Build the baseline
 
-- [ ] Use pypdf on known fixtures and collect all extraction results before writing. Define behavior for empty, corrupt and encrypted PDFs.
+- [ ] Extract text with pypdf, collect all records in a list, then write them. Handle empty, corrupt and encrypted PDFs.
 
 ### 3. Stream the pipeline
 
-- [ ] Introduce a parser protocol, yield records incrementally, and write JSONL as records arrive. Ensure deterministic file ordering and handle partial failures explicitly.
+- [ ] Yield records one at a time and write each line as it arrives. Keep the file order fixed and make failures visible.
 
 ### 4. Test and measure
 
-- [ ] Test expected text, metadata, invalid documents, empty folders and resource closure. Compare eager vs streaming using identical inputs, tracemalloc and wall-clock timing.
+- [ ] Test expected text, broken and encrypted files, empty folders and that every file is closed. Run the experiment.
 
 ### 5. Reflect
 
-- [ ] Document what memory measurements actually include, limitations of PDF text extraction and which abstraction is justified.
-
-## Engineering experiment
-
-Extract repeated fixture batches of increasing size with both implementations. Compare output equivalence, peak Python allocations and elapsed time. Distinguish Python allocation measurements from process memory.
-
-Record the environment, workload, baseline, measurement method, repeated results and limitations. A negative result is valid if the comparison is fair.
+- [ ] Add sample input and output, and fill in the experiment results.
 
 ## Definition of done
 
-- [ ] Intended user outcome is demonstrated with sample input and output.
-- [ ] Known text matches; corrupt file does not abort valid files; every resource closes; output parses as JSONL; partial failures are visible.
+- [ ] Sample input and output show the intended result.
+- [ ] Known text is extracted correctly, and the output is valid JSON Lines.
+- [ ] A broken file does not stop the others, and every failure is reported.
+- [ ] Every file is closed, even when extraction fails.
 - [ ] Ruff, mypy and pytest checks pass.
-- [ ] Benchmark script and results are reproducible.
-- [ ] README includes actual run commands once implemented.
-- [ ] Product decisions, architecture choices and trade-offs are documented.
-- [ ] Key code paths can be explained independently.
-
-## Reflection questions
-
-- When does a generator help, and when does it not?
-- What does tracemalloc measure?
-- Why choose JSONL rather than one large JSON array?
-
-## Evidence of learning
-
-Keep implementation, tests, examples, benchmarks and a concise decision log in this folder. Use AI-assisted development to investigate alternatives, not to bypass independent reasoning.
+- [ ] The experiment script and results are reproducible.
+- [ ] Key code paths can be explained without notes.
