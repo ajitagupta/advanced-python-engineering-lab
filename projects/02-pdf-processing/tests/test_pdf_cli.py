@@ -29,3 +29,12 @@ def test_missing_folder_gives_error_code(
     code = main([str(tmp_path / "nope"), "--output", str(tmp_path / "out.jsonl")])
     assert code == 1
     assert "is not a folder" in capsys.readouterr().err
+
+
+def test_empty_folder_writes_empty_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    output = tmp_path / "pages.jsonl"
+    assert main([str(tmp_path), "--output", str(output)]) == 0
+    assert output.read_text(encoding="utf-8") == ""
+    assert "Wrote 0 pages" in capsys.readouterr().out
