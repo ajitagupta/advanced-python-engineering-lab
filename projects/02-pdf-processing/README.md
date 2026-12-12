@@ -60,6 +60,8 @@ Files are opened one at a time and closed with context managers. Pages are produ
 | Include subfolders, sorted by path | Top folder only | Real folders are nested, and sorting gives the same output on every run |
 | JSON Lines output | One JSON array | Each line can be written and read on its own |
 | A file that fails is reported and skipped | Stop at the first error | One bad file must not block the rest |
+| If a file fails partway, its earlier pages stay in the output and the report says after which page | Write a file's pages only if all succeed | Keeps streaming, and the report shows exactly what is missing |
+| Failed files don't change the exit code; only a missing folder returns 1 | Return an error code when any file fails | The run completed, and failures are listed in the summary |
 
 ## Experiment
 
@@ -74,11 +76,11 @@ To do.
 
 ## Run
 
+From the repository root:
+
 ```powershell
 uv run pdf-extract <folder> --output pages.jsonl
 ```
-
-(Planned command.)
 
 ## Learning roadmap
 
@@ -88,11 +90,11 @@ uv run pdf-extract <folder> --output pages.jsonl
 
 ### 2. Build the baseline
 
-- [ ] Extract text with pypdf, collect all records in a list, then write them. Handle empty, corrupt and encrypted PDFs.
+- [x] Extract text with pypdf, collect all records in a list, then write them. Handle empty, corrupt and encrypted PDFs.
 
 ### 3. Stream the pipeline
 
-- [ ] Yield records one at a time and write each line as it arrives. Keep the file order fixed and make failures visible.
+- [x] Yield records one at a time and write each line as it arrives. Keep the file order fixed and make failures visible.
 
 ### 4. Test and measure
 

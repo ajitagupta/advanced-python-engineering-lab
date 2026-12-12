@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from foundation!"
+"""Shared tooling setup and a small example module."""

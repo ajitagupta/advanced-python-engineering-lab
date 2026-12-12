@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from pdf-processing!"
+"""Extract the text of PDF pages to JSON Lines."""

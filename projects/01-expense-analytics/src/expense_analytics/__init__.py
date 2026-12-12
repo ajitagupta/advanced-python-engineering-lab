@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from expense-analytics!"
+"""Monthly and category totals from a transaction CSV."""
