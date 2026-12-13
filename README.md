@@ -20,9 +20,9 @@
 
 ## 🎯 From breadth to depth
 
-After building a full-stack engineering foundation in 2026, I'm taking a different approach in 2027: five small, practical Python projects with an emphasis on technical depth, product thinking and sound engineering decisions.
+After building a full-stack foundation earlier in 2026, this lab goes deeper into Python: five small, practical projects, each focused on one core engineering topic and one measured experiment. The lab runs in December 2026.
 
-The goal is not to write more code. It's to understand it better.
+The goal is to strengthen my core software engineering skills before moving to AI-focused work in 2027. Most AI features still depend on this kind of code: reading and checking data, calling other services, handling failures and testing the results.
 
 ## 🧭 Four pillars
 
