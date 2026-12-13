@@ -40,7 +40,7 @@ The goal is not to write more code. It's to understand it better.
 | ✓ M00 | Engineering Foundation | Reproducible tooling, quality checks and CI |
 | ✓ M01 | Expense Analytics Engine | Type safety, data structures and numerical correctness |
 | ✓ M02 | PDF Processing Engine | Generators, file streams and memory efficiency |
-| ✓ M03 | Concurrent Web Scraper | Async I/O, bounded concurrency and fault tolerance |
+| ✓ M03 | Concurrent Web Scraper | Async I/O, bounded concurrency and failure handling |
 | ⬜ M04 | Task Scheduling API | Dependency graphs, priority queues and transactions |
 | ⬜ M05 | Triathlon Reporting Engine | Data pipelines, extensible design and automated reporting |
 
