@@ -35,14 +35,14 @@ The goal is not to write more code. It's to understand it better.
 
 ## 🛠️ Project roadmap
 
-| | Project | What I'll learn |
-| :---: | :--- | :--- |
-| ✓ M00 | Engineering Foundation | Reproducible tooling, quality checks and CI |
-| ✓ M01 | Expense Analytics Engine | Type safety, data structures and numerical correctness |
-| ✓ M02 | PDF Processing Engine | Generators, file streams and memory efficiency |
-| ✓ M03 | Concurrent Web Scraper | Async I/O, bounded concurrency and failure handling |
-| ⬜ M04 | Task Scheduling API | Dependency graphs, priority queues and transactions |
-| ⬜ M05 | Triathlon Reporting Engine | Data pipelines, extensible design and automated reporting |
+| | Project | What it does | What I'll learn |
+| :---: | :--- | :--- | :--- |
+| ✓ M00 | Engineering Foundation | The shared setup for all projects: one command installs everything, and the same checks run on every change | Reproducible tooling, quality checks and CI |
+| ✓ M01 | Expense Analytics Engine | Turns a bank export (CSV file) into spending totals per month and per category, and lists the rows it couldn't use | Type safety, data structures and numerical correctness |
+| ✓ M02 | PDF Processing Engine | Extracts the text of every page in a folder of PDFs into one file, without loading everything into memory | Generators, file streams and memory efficiency |
+| ✓ M03 | Concurrent Web Scraper | Collects race results from many web pages at the same time, without sending too many requests at once | Async I/O, bounded concurrency and failure handling |
+| ⬜ M04 | Task Scheduling API | A web service for tasks that depend on each other: it always hands out the most urgent task that is ready to start | Dependency graphs, priority queues and transactions |
+| ⬜ M05 | Triathlon Reporting Engine | Turns swim, bike and run training logs into a weekly report with totals and pace | Data pipelines, extensible design and automated reporting |
 
 ## 📈 Progress
 
