@@ -53,15 +53,14 @@ The goal is not to write more code. It's to understand it better.
 | M02: PDF Processing | Dec 12, 2026 | about 2 h |
 | M03: Concurrent Scraper | Dec 13, 2026 | about 3 h |
 
-## 📐 How I learn
+## 🤖 Working with AI
 
-**Discover → Design → Build → Test → Measure → Improve → Reflect**
+This lab is built with an AI assistant. How it is used:
 
-Every project begins with a user problem and a simple baseline. Architecture, implementation decisions, tests, benchmarks and retrospectives form the evidence of learning.
-
-A project is complete when it solves its intended problem, handles failures, produces reproducible results and I can independently explain its key design decisions.
-
-AI-assisted development is welcome. Outsourcing engineering judgment is not.
+- **Decisions are mine.** Scope, product decisions and trade-offs are mine. The assistant suggests options and explains their consequences.
+- **M00-M02:** the assistant explained the concepts and wrote most of the code. I made the decisions, ran and reviewed the code, and checked my understanding before marking a project as done.
+- **From M03 on:** I write the core functions myself, with hints when I'm stuck. The assistant writes supporting code, such as test servers and benchmarks, and reviews my code.
+- **The same standard for all code:** everything passes Ruff, mypy (strict) and pytest, locally and in CI, and every experiment can be reproduced with one command.
 
 ---
 
