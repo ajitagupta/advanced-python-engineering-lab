@@ -1,7 +1,7 @@
 [project]
 name = "race-scraper"
 version = "0.1.0"
-description = "Add your description here"
+description = "Fetch race results from many pages at once"
 readme = "README.md"
 authors = [
     { name = "Ajita Gupta", email = "g.ajita25@gmail.com" }
@@ -15,3 +15,6 @@ dependencies = [
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+[project.scripts]
+race-scraper = "race_scraper.cli:main"

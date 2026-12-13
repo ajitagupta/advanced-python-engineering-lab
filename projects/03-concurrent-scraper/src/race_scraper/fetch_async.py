@@ -15,6 +15,8 @@ async def fetch_one(
             page = await client.get(url)
             page.raise_for_status()
             return parse_result(url, page.text)
+        except httpx.TimeoutException:
+            return FailedUrl(url, "timeout")
         except httpx.HTTPStatusError as error:
             return FailedUrl(url, f"HTTP {error.response.status_code}")
         except (httpx.HTTPError, ValueError) as error:

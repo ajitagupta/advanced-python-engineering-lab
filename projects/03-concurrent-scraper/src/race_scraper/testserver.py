@@ -5,6 +5,7 @@ Paths:
     /broken/<n>       a page without the time field
     /missing/<n>      404 Not Found
     /unavailable/<n>  503 Service Unavailable
+    /slow/<n>         a valid result page, after an extra 2 seconds
 
 Every response waits `delay` seconds first, like a slow real server.
 Run it on its own with: uv run python -m race_scraper.testserver
@@ -79,6 +80,9 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, result_page(int(number), with_time=False))
         elif kind == "unavailable":
             self.reply(503, "try again later")
+        elif kind == "slow":
+            time.sleep(2)
+            self.reply(200, result_page(int(number)))
         else:
             self.reply(404, "not found")
 
