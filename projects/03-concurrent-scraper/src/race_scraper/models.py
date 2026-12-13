@@ -7,3 +7,9 @@ class RaceResult:
     athlete: str
     discipline: str
     time: str
+
+
+@dataclass(frozen=True)
+class FailedUrl:
+    url: str
+    reason: str
