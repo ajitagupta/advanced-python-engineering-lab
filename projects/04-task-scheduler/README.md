@@ -11,7 +11,9 @@
 ## Problem
 
 **Problem:** Some tasks can only start after others are finished. For a software release, `test` needs `build`, and `deploy` needs `test` and `lint`. Someone has to work out which tasks can start now, and which of them is the most urgent. If several workers ask for work at the same moment, two of them can end up doing the same task.
+
 **User:** Someone running small jobs that must happen in a fixed order, such as the steps of a release.
+
 **Outcome:** A small web service. It checks and stores a plan of tasks, and whenever a worker asks, it hands out the most urgent task that is ready to start. Two workers never get the same task.
 
 A **worker** is any program, or person, that does the actual work: it asks the service for a task, does it, and reports back when it's done. The service itself doesn't run any tasks. It only keeps track of them.
@@ -84,7 +86,7 @@ flowchart LR
 | An invalid plan is rejected as a whole | Keep only the valid tasks | A half-accepted plan is confusing and hard to fix |
 | One plan per database; a second plan is rejected | Replace the old plan | Replacing could throw away tasks a worker is busy with |
 | Workers can only report "done" | Also report "failed", with retries | Keeps the project small |
-| Taking a task checks in the same step that it's still free | First look which task is free, then take it | Two workers can never get the same task |
+| A task is taken only if it is still free, checked in the same step | First check which task is free, then take it | Two workers can never get the same task |
 | No ready task: the answer is `{"task_id": null}` | An error | "Nothing to do right now" is normal, not a mistake |
 | Plan and statuses are kept in a database | Keep them in memory, or in a JSON file | In memory, everything is lost when the service stops. A JSON file can't safely be changed by several workers at once; a database can, and it can check "still free" and take a task in one step |
 | SQLite as the database | A database server such as PostgreSQL | SQLite is a single file and comes with Python: nothing to install or run. Enough for one machine |
@@ -93,6 +95,7 @@ flowchart LR
 ## Experiment
 
 **Question:** Is it worth using a heap instead of sorting the list of ready tasks again every time? A heap (Python's `heapq`) keeps the smallest item at the front, so taking it out or adding one only moves a few items.
+
 **Method:** Both versions (`schedule_sorted` and `schedule_heap`) run on the same plans and must return exactly the same order. Three shapes of plan:
 
 - **chain:** each task waits for the one before it, so only 1 task is ever ready

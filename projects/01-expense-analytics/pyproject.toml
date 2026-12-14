@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Monthly and category totals from a transaction CSV"
 readme = "README.md"
 authors = [
-    { name = "Ajita Gupta", email = "a.gupta@cross-ing.com" }
+    { name = "Ajita Gupta", email = "g.ajita25@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = []

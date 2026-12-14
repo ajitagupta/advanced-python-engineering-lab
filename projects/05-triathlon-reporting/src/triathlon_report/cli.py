@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     week = build_report(log.workouts, monday)
     args.output.write_text(render_html(week, log), encoding="utf-8")
 
-    print(f"Wrote the report for {week.monday} to {week.sunday} to {args.output}")
+    print(f"Report for {week.monday} to {week.sunday} written to {args.output}")
     for sport_row in week.rows:
         if sport_row.sessions:
             print(

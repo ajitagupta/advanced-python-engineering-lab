@@ -7,13 +7,13 @@ def split_duplicates(urls: list[str]) -> tuple[list[str], list[str]]:
     """
     unique: list[str] = []
     seen: set[str] = set()
-    duplicate: list[str] = []
+    repeats: list[str] = []
 
     for url in urls:
         if url in seen:
-            duplicate.append(url)
+            repeats.append(url)
         else:
             unique.append(url)
             seen.add(url)
 
-    return unique, duplicate
+    return unique, repeats

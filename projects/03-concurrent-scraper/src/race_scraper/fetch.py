@@ -17,18 +17,15 @@ def fetch_all_sequential(
 
     for url in urls:
         try:
-            # 1. fetch the page with the client
-            # 2. turn a 4xx/5xx answer into an error
-            # 3. parse the page and add the result to `results`
             page = client.get(url)
-            page.raise_for_status()
+            page.raise_for_status()  # a 4xx or 5xx answer becomes an error
             results.append(parse_result(url, page.text))
+        except httpx.TimeoutException:
+            failed.append(FailedUrl(url, "timeout"))
         except httpx.HTTPStatusError as error:
-            # the server answered 4xx/5xx → add a FailedUrl with "HTTP <code>"
             failed.append(FailedUrl(url, f"HTTP {error.response.status_code}"))
         except (httpx.HTTPError, ValueError) as error:
-            # no answer, or the parser found a missing field → add a FailedUrl
-            # with str(error) as the reason
+            # no answer from the server, or a field missing on the page
             failed.append(FailedUrl(url, str(error)))
 
     return results, failed

@@ -2,6 +2,8 @@
 
 ## Start a new project
 
+Run these from the repo root. If you run them from a project folder, `uv init` creates the new project inside that folder.
+
 ```powershell
 uv init --lib --name <package> projects/NN-name
 uv add <package>
@@ -26,7 +28,9 @@ Run all checks from the repo root: `uv run ruff check`, `uv run ruff format --ch
 ## Problem
 
 **Problem:** What is hard or slow today?
+
 **User:** Who has this problem?
+
 **Outcome:** What can they do with this tool?
 
 ## Scope
@@ -68,8 +72,11 @@ flowchart LR
 ## Experiment
 
 **Question:** What am I measuring, and why?
+
 **Method:** Data, sizes, repetitions, environment.
+
 **Results:** Table or chart.
+
 **Conclusion:** What the results mean for the design.
 
 ## Real-world relevance

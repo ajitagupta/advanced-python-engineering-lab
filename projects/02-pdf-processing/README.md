@@ -11,7 +11,9 @@
 ## Problem
 
 **Problem:** Getting the text out of many PDFs means opening each file by hand. A simple script that collects all text in memory before writing it gets slow and heavy on large folders.
+
 **User:** Someone who needs the text of a folder of PDFs for search, reporting or further processing.
+
 **Outcome:** A command that writes the text of every page to one JSON Lines file, with low and steady memory use, and reports every file it could not read.
 
 ## Scope
@@ -39,6 +41,7 @@ flowchart LR
     iter --> writer[JSONL writer]:::output
     writer --> out[(output.jsonl)]:::data
     parser -. failed files .-> errors[Error summary]:::output
+
     classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
     classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F
@@ -63,7 +66,7 @@ Each line of the output file is one JSON object for one page: `{"file": ..., "pa
 | JSON Lines output (one JSON object per line) | One JSON list with all pages | Each line can be written as soon as a page is read, and read back one at a time |
 | A file that can't be read is reported and skipped | Stop at the first bad file | One bad file shouldn't stop the others |
 | If a file breaks partway, the pages before the error stay in the output, the rest of that file is skipped, and the file is listed as failed with the last page that worked. The tool then continues with the next file. | Write a file's pages only when all of them worked | The tool keeps writing page by page. The output alone doesn't show the gap, so the summary lists it |
-| Failed files still end with exit code 0; only an input folder that doesn't exist gives 1 | Exit code 1 if any file fails | The run finished, and failures are listed in the summary |
+| If some files fail, the command still ends with exit code 0; only an input folder that doesn't exist gives 1 | Exit code 1 if any file fails | The run finished, and failures are listed in the summary |
 
 The exit code is the number a program returns when it ends: 0 means success, anything else means failure.
 
@@ -83,7 +86,7 @@ The exit code is the number a program returns when it ends: 0 means success, any
 
 **Conclusion:**
 
-- Collecting first grows with the number of pages: above a fixed base of about 1.3 MiB, 5× more pages need about 5× more memory.
+- Memory for the collect-first version grows with the number of pages: above a fixed base of about 1.3 MiB, 5× more pages need about 5× more memory.
 - Streaming stays low. Its small growth is pypdf objects waiting for Python's garbage collector, not pages in use: after `gc.collect()`, almost nothing was left.
 - Both take about the same time. The benefit of streaming is memory, not speed.
 - The tool uses streaming.

@@ -37,3 +37,10 @@ def test_server_that_is_down_is_reported() -> None:
         results, failed = fetch_all_sequential(client, [f"{base}/results/1"])
     assert results == []
     assert failed[0].url == f"{base}/results/1"
+
+
+def test_slow_page_times_out() -> None:
+    with running_server() as base, httpx.Client(timeout=0.5) as client:
+        results, failed = fetch_all_sequential(client, [f"{base}/slow/1"])
+    assert results == []
+    assert failed == [FailedUrl(f"{base}/slow/1", "timeout")]

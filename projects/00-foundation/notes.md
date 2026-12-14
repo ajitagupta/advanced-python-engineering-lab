@@ -26,7 +26,6 @@
 
 - **Ruff rules:** `E` (style errors), `F` (real mistakes such as unused imports), `I` (import order), `B` (likely bugs such as mutable default arguments) and `UP` (modern syntax for my Python version). Ruff's default set is smaller.
 - **mypy strict mode:** Every function needs type hints, including tests. Without strict mode, mypy silently skips functions that have no hints.
-- **Temporary:** `pythonpath` in the pytest settings lets tests find the code in `src/`. To be replaced in step 3, when I decide how projects are imported.
 
 ### CI: GitHub Actions
 

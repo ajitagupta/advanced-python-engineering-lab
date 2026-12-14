@@ -14,13 +14,13 @@
 ![mypy](https://img.shields.io/badge/mypy-2A6DB2?style=for-the-badge)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-![Status](https://img.shields.io/badge/Status-Winter_2026-1E88E5?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed_December_2026-16A34A?style=flat-square)
 
 </div>
 
 ## 🎯 From breadth to depth
 
-After building a full-stack foundation earlier in 2026, this lab goes deeper into Python: five small, practical projects, each focused on one core engineering topic, most of them with one measured experiment. The lab runs in December 2026.
+After building a full-stack foundation earlier in 2026, this lab goes deeper into Python: five small, practical projects, each focused on one core engineering topic, most of them with one measured experiment. The lab ran in December 2026.
 
 The goal is to strengthen my core software engineering skills before moving to AI-focused work in 2027. Most AI features still depend on this kind of code: reading and checking data, calling other services, handling failures and testing the results.
 
@@ -28,14 +28,14 @@ The goal is to strengthen my core software engineering skills before moving to A
 
 | Pillar | Focus |
 | :--- | :--- |
-| **Technical depth** | Python internals, typing, algorithms, concurrency, testing and profiling |
-| **Product sense** | Solve meaningful problems, understand users and prioritize value |
+| **Technical depth** | Typing, data structures, algorithms, concurrency, testing and measuring performance |
+| **Product sense** | Solve meaningful problems, understand users and prioritise value |
 | **System design** | Design clear interfaces, modular architecture and resilient systems |
 | **Engineering judgment** | Evaluate alternatives, measure trade-offs and avoid unnecessary complexity |
 
 ## 🛠️ Project roadmap
 
-| | Project | What it does | What I'll learn |
+| | Project | What it does | What I learned |
 | :---: | :--- | :--- | :--- |
 | ✓ M00 | Engineering Foundation | The shared setup for all projects: one command installs everything, and the same checks run on every change | Reproducible tooling, quality checks and CI |
 | ✓ M01 | Expense Analytics Engine | Turns a bank export (CSV file) into spending totals per month and per category, and lists the rows it couldn't use | Type safety, data structures and numerical correctness |
@@ -49,7 +49,7 @@ The goal is to strengthen my core software engineering skills before moving to A
 | Milestone | Done | Time spent |
 | :--- | :--- | ---: |
 | M00: Foundation | Dec 9, 2026 | about 2 h |
-| M01: Expense Analytics | Dec 10-11, 2026 | about 3.5 h |
+| M01: Expense Analytics | Dec 10–11, 2026 | about 3.5 h |
 | M02: PDF Processing | Dec 12, 2026 | about 2 h |
 | M03: Concurrent Scraper | Dec 13, 2026 | about 3 h |
 | M04: Task Scheduler | Dec 14, 2026 | about 2.5 h |
@@ -60,7 +60,7 @@ The goal is to strengthen my core software engineering skills before moving to A
 This lab is built with an AI assistant. How it is used:
 
 - **Decisions are mine.** Scope, product decisions and trade-offs are mine. The assistant suggests options and explains their consequences.
-- **M00-M02:** the assistant explained the concepts and wrote most of the code. I made the decisions, ran and reviewed the code, and checked my understanding before marking a project as done.
+- **M00–M02:** the assistant explained the concepts and wrote most of the code. I made the decisions, ran and reviewed the code, and checked my understanding before marking a project as done.
 - **From M03 on:** I write the core functions myself, with hints when I'm stuck. The assistant writes supporting code, such as test servers and benchmarks, and reviews my code.
 - **The same standard for all code:** everything passes Ruff, mypy (strict) and pytest, locally and in CI, and every experiment can be reproduced with one command.
 

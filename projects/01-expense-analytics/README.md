@@ -10,8 +10,10 @@
 
 ## Problem
 
-**Problem:** Bank and card exports are long CSV files. Getting monthly and category totals means manual work in a spreadsheet, and mistakes (duplicates, rounding, missed rows) are easy to miss.
+**Problem:** Bank and card exports are long CSV files. Getting monthly and category totals means manual work in a spreadsheet, and mistakes (duplicates, rounding, missed rows) are easy to overlook.
+
 **User:** A person who wants to understand their spending from a CSV export.
+
 **Outcome:** A command that turns the CSV into monthly and category totals that add up exactly, and reports every row it could not use.
 
 ## Scope
@@ -44,6 +46,7 @@ flowchart LR
     rules[Category rules]:::input --> cat
     agg --> report[Report]:::output
     val -. invalid rows .-> report
+
     classDef data fill:#F3F4F6,stroke:#6B7280,color:#111827
     classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef check fill:#FEF3C7,stroke:#D97706,color:#78350F

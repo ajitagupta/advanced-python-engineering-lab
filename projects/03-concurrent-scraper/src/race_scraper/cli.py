@@ -29,6 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=10, help="requests at once")
     parser.add_argument("--timeout", type=float, default=5.0, help="seconds per page")
     args = parser.parse_args(argv)
+    if args.limit < 1:
+        parser.error("--limit must be at least 1")  # 0 would wait forever
+    if args.timeout <= 0:
+        parser.error("--timeout must be more than 0")
 
     try:
         lines = args.urls.read_text(encoding="utf-8").splitlines()

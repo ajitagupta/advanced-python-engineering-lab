@@ -11,7 +11,9 @@
 ## Problem
 
 **Problem:** Training logs list single sessions. To see how a week went, you have to add up distance and time per sport by hand, and work out average pace correctly: averaging the pace of each session gives the wrong answer.
+
 **User:** A recreational triathlete who logs swim, bike and run sessions and wants a weekly overview without a spreadsheet.
+
 **Outcome:** A command that reads a training log and writes a weekly HTML report: sessions, distance, time and average pace or speed per sport, compared with the week before.
 
 ## Scope
@@ -92,7 +94,7 @@ uv run triathlon-report projects/05-triathlon-reporting/examples/training.csv --
 Output:
 
 ```text
-Wrote the report for 2026-12-07 to 2026-12-13 to projects/05-triathlon-reporting/examples/report.html
+Report for 2026-12-07 to 2026-12-13 written to projects/05-triathlon-reporting/examples/report.html
   Swim: 2 sessions, 3.5 km, 1:56 /100 m
   Bike: 2 sessions, 165.0 km, 29.6 km/h
   Run: 3 sessions, 46.0 km, 5:31 /km

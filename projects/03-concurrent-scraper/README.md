@@ -11,7 +11,9 @@
 ## Problem
 
 **Problem:** Fetching many web pages one after another is slow, because most of the time is spent waiting for the server to answer. Sending all requests at once is fast, but can overload the server.
+
 **User:** Someone who needs data from a list of pages, for example race results.
+
 **Outcome:** A command that fetches several pages at the same time (concurrently), never more than a fixed limit, extracts athlete, discipline and time, and reports every page it could not use.
 
 ## Scope
@@ -73,13 +75,14 @@ How the parts work together:
 | The HTTP client is passed in as a parameter (dependency injection) | Each function creates its own client | Tests can use a local server and a short timeout without changing the functions |
 | Tests and benchmarks use a local test server | Real websites | Results are reproducible, and no real server gets the load |
 | The command-line tool uses asyncio | Threads | Both were similarly fast at a limit of 10; asyncio was the main topic of this project |
-| Failed pages still end with exit code 0; only a URL file that can't be read gives 1 | Exit code 1 if any page fails | The run finished, and failures are listed in the summary |
+| If some pages fail, the command still ends with exit code 0; only a URL file that can't be read gives 1 | Exit code 1 if any page fails | The run finished, and failures are listed in the summary |
 
 The exit code is the number a program returns when it ends: 0 means success, anything else means failure.
 
 ## Experiment
 
 **Question:** How do sequential, threaded and asyncio fetching compare for the same pages and the same limit?
+
 **Method:** 50, 200 and 500 pages from the local test server, which waits 0.05 s before each answer. Threads and asyncio both use a limit of 10. The test server counts the most requests it is handling at the same moment ("Most at once"), and all versions must return the same results. Python 3.14 on Windows. Script: [`benchmarks/run_scraper_benchmark.py`](./benchmarks/run_scraper_benchmark.py).
 
 **Results:**

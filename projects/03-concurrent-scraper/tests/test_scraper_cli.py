@@ -31,3 +31,11 @@ def test_missing_url_file_gives_error_code(
     code = main([str(tmp_path / "nope.txt"), "--output", str(tmp_path / "o.jsonl")])
     assert code == 1
     assert "error:" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("option", [["--limit", "0"], ["--timeout", "0"]])
+def test_impossible_options_are_rejected(tmp_path: Path, option: list[str]) -> None:
+    args = [str(tmp_path / "urls.txt"), "--output", str(tmp_path / "o.jsonl")]
+    with pytest.raises(SystemExit) as stop:
+        main([*args, *option])
+    assert stop.value.code == 2  # argparse's exit code for a usage error

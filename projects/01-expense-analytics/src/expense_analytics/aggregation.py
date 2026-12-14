@@ -1,4 +1,9 @@
-"""Baseline totals with simple loops: one pass over all rows per month or category."""
+"""Totals per month and per category.
+
+Two versions of each, compared in the experiment:
+- scan: one pass over all rows for every month or category (the baseline)
+- single pass: every row is read once and added to a dictionary
+"""
 
 from datetime import date
 from decimal import Decimal

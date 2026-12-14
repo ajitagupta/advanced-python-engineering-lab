@@ -10,6 +10,7 @@ from triathlon_report.metrics import (
     km_per_hour,
     seconds_per_100m,
     seconds_per_km,
+    week_start,
     weekly_totals,
 )
 from triathlon_report.models import Sport, TrainingLog, Workout
@@ -68,8 +69,8 @@ def format_change(this_week_m: int, last_week_m: int) -> tuple[str, str]:
 
 
 def latest_monday(workouts: list[Workout]) -> date:
-    latest = max(workout.day for workout in workouts)
-    return latest - timedelta(days=latest.weekday())
+    """The Monday of the latest week that has a workout."""
+    return week_start(max(workout.day for workout in workouts))
 
 
 def build_report(workouts: list[Workout], monday: date) -> WeekReport:

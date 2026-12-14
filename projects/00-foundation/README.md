@@ -11,7 +11,9 @@
 ## Problem
 
 **Problem:** Without a shared setup, every project needs its own environment and checks, results differ between machines, and mistakes are found late.
+
 **User:** Anyone working on the lab, on any machine, including CI.
+
 **Outcome:** One command sets up the environment from the lock file, and the same four checks run on every laptop and on every push.
 
 ## Scope
@@ -69,7 +71,9 @@ More detail in [notes.md](./notes.md).
 ## Experiment
 
 **Question:** Does the setup give the same result in an existing environment and in a fresh one?
+
 **Method:** Ran the four checks on the work laptop (existing environment), on a second laptop after a fresh clone, and in CI. Added an unused import on a test branch to check that CI fails.
+
 **Results:**
 
 | Environment | Result |
