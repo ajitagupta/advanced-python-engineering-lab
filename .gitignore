@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .idea/
+
+# M04 local database
+tasks.db

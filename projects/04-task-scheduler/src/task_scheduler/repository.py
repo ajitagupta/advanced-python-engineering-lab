@@ -11,6 +11,10 @@ class TaskError(Exception):
     """A claim or completion is not allowed."""
 
 
+class PlanExistsError(PlanError):
+    """A plan is already saved; only one plan per database."""
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS tasks (
     task_id  TEXT PRIMARY KEY,
@@ -52,12 +56,12 @@ def connect(path: str | Path) -> sqlite3.Connection:
     return connection
 
 
-def save_plan(connection: sqlite3.Connection, tasks: list[Task]) -> None:
-    """Save a new plan with every task pending.
+def save_plan(connection: sqlite3.Connection, tasks: list[Task]) -> list[str]:
+    """Save a new plan with every task pending and return its order.
 
     Raises PlanError if the plan is invalid or a plan already exists.
     """
-    schedule_sorted(tasks)  # raises PlanError for duplicates, typos and cycles
+    order = schedule_sorted(tasks)  # raises PlanError: duplicates, typos, cycles
 
     # BEGIN IMMEDIATE locks the database for writing until COMMIT, so two
     # callers can't both see "no plan yet" and both save one.
@@ -65,7 +69,7 @@ def save_plan(connection: sqlite3.Connection, tasks: list[Task]) -> None:
     try:
         (count,) = connection.execute("SELECT COUNT(*) FROM tasks").fetchone()
         if count > 0:
-            raise PlanError("a plan already exists")
+            raise PlanExistsError("a plan already exists")
         connection.executemany(
             "INSERT INTO tasks (task_id, priority, status) VALUES (?, ?, ?)",
             [(t.task_id, t.priority, Status.PENDING.value) for t in tasks],
@@ -78,6 +82,7 @@ def save_plan(connection: sqlite3.Connection, tasks: list[Task]) -> None:
         connection.execute("ROLLBACK")
         raise
     connection.execute("COMMIT")
+    return order
 
 
 def get_statuses(connection: sqlite3.Connection) -> dict[str, Status]:
