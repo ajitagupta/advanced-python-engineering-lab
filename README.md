@@ -20,7 +20,7 @@
 
 ## 🎯 From breadth to depth
 
-After building a full-stack foundation earlier in 2026, this lab goes deeper into Python: five small, practical projects, each focused on one core engineering topic and one measured experiment. The lab runs in December 2026.
+After building a full-stack foundation earlier in 2026, this lab goes deeper into Python: five small, practical projects, each focused on one core engineering topic, most of them with one measured experiment. The lab runs in December 2026.
 
 The goal is to strengthen my core software engineering skills before moving to AI-focused work in 2027. Most AI features still depend on this kind of code: reading and checking data, calling other services, handling failures and testing the results.
 
@@ -42,7 +42,7 @@ The goal is to strengthen my core software engineering skills before moving to A
 | ✓ M02 | PDF Processing Engine | Extracts the text of every page in a folder of PDFs into one file, without loading everything into memory | Generators, file streams and memory efficiency |
 | ✓ M03 | Concurrent Web Scraper | Collects race results from many web pages at the same time, without sending too many requests at once | Async I/O, bounded concurrency and failure handling |
 | ✓ M04 | Task Scheduling API | A web service for tasks that depend on each other: it always hands out the most urgent task that is ready to start | Dependency graphs, priority queues and transactions |
-| ⬜ M05 | Triathlon Reporting Engine | Turns swim, bike and run training logs into a weekly report with totals and pace | Data pipelines, extensible design and automated reporting |
+| ✓ M05 | Triathlon Reporting Engine | Turns swim, bike and run training logs into a weekly report with totals and pace | Data pipelines, extensible design and automated reporting |
 
 ## 📈 Progress
 
@@ -53,6 +53,7 @@ The goal is to strengthen my core software engineering skills before moving to A
 | M02: PDF Processing | Dec 12, 2026 | about 2 h |
 | M03: Concurrent Scraper | Dec 13, 2026 | about 3 h |
 | M04: Task Scheduler | Dec 14, 2026 | about 2.5 h |
+| M05: Triathlon Reporting | Dec 14, 2026 | about 1 h |
 
 ## 🤖 Working with AI
 

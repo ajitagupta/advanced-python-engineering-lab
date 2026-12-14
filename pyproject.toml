@@ -8,6 +8,7 @@ dependencies = [
     "pdf-processing",
     "race-scraper",
     "task-scheduler",
+    "triathlon-report",
 ]
 
 [dependency-groups]
@@ -36,6 +37,7 @@ members = [
     "projects/02-pdf-processing",
     "projects/03-concurrent-scraper",
     "projects/04-task-scheduler",
+    "projects/05-triathlon-reporting",
 ]
 
 [tool.uv.sources]
@@ -44,6 +46,7 @@ expense-analytics = { workspace = true }
 pdf-processing = { workspace = true }
 race-scraper = { workspace = true }
 task-scheduler = { workspace = true }
+triathlon-report = { workspace = true }
 
 [tool.uv]
 python-preference = "only-managed"

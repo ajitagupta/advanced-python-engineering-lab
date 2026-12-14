@@ -7,3 +7,4 @@ __pycache__/
 
 # M04 local database
 tasks.db
+/report.html
