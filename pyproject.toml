@@ -7,6 +7,7 @@ dependencies = [
     "foundation",
     "pdf-processing",
     "race-scraper",
+    "task-scheduler",
 ]
 
 [dependency-groups]
@@ -34,6 +35,7 @@ members = [
     "projects/01-expense-analytics",
     "projects/02-pdf-processing",
     "projects/03-concurrent-scraper",
+    "projects/04-task-scheduler",
 ]
 
 [tool.uv.sources]
@@ -41,6 +43,7 @@ foundation = { workspace = true }
 expense-analytics = { workspace = true }
 pdf-processing = { workspace = true }
 race-scraper = { workspace = true }
+task-scheduler = { workspace = true }
 
 [tool.uv]
 python-preference = "only-managed"
