@@ -1,3 +1,5 @@
+import heapq
+
 from task_scheduler.models import Task
 
 
@@ -22,10 +24,11 @@ def check_plan(tasks: list[Task]) -> None:
                 )
 
 
-def topological_order(tasks: list[Task]) -> list[str]:
+def schedule_sorted(tasks: list[Task]) -> list[str]:
     """Return task IDs so every task comes after its prerequisites."""
     check_plan(tasks)
     waiting: dict[str, int] = {task.task_id: len(task.depends_on) for task in tasks}
+    priority: dict[str, int] = {task.task_id: task.priority for task in tasks}
     dependents: dict[str, list[str]] = {task.task_id: [] for task in tasks}
 
     ready = [task_id for task_id, count in waiting.items() if count == 0]
@@ -36,13 +39,43 @@ def topological_order(tasks: list[Task]) -> list[str]:
             dependents[prerequisite].append(task.task_id)
 
     while ready:
-        ready.sort()
+        ready.sort(key=lambda task_id: (priority[task_id], task_id))
         current = ready.pop(0)
         order.append(current)
         for dependent in dependents[current]:
             waiting[dependent] -= 1
             if waiting[dependent] == 0:
                 ready.append(dependent)
+
+    if len(order) < len(tasks):
+        raise PlanError("plan has a cycle")
+    return order
+
+
+def schedule_heap(tasks: list[Task]) -> list[str]:
+    """Same order as schedule_sorted, but picks the next task with a heap."""
+    check_plan(tasks)
+    waiting: dict[str, int] = {task.task_id: len(task.depends_on) for task in tasks}
+    priority: dict[str, int] = {task.task_id: task.priority for task in tasks}
+    dependents: dict[str, list[str]] = {task.task_id: [] for task in tasks}
+
+    ready = [
+        (priority[task_id], task_id) for task_id, count in waiting.items() if count == 0
+    ]
+    heapq.heapify(ready)  # arrange the list as a heap, once
+    order: list[str] = []
+
+    for task in tasks:
+        for prerequisite in task.depends_on:
+            dependents[prerequisite].append(task.task_id)
+
+    while ready:
+        _, current = heapq.heappop(ready)
+        order.append(current)
+        for dependent in dependents[current]:
+            waiting[dependent] -= 1
+            if waiting[dependent] == 0:
+                heapq.heappush(ready, (priority[dependent], dependent))
 
     if len(order) < len(tasks):
         raise PlanError("plan has a cycle")
